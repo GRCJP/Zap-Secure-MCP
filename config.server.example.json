@@ -1,0 +1,124 @@
+{
+  "_profile": "zap-mcp-server: streamable HTTP + OAuth (Entra ID) behind a TLS proxy.",
+  "mode": "http",
+  "zap_url": "http://127.0.0.1:8080",
+  "zap_api_key_source": {
+    "type": "env",
+    "name": "ZAP_API_KEY"
+  },
+  "context_name": "Staging",
+  "allowed_hosts": [
+    "staging.example.com"
+  ],
+  "test_hosts_allow_http": [],
+  "exclusion_regexes": [
+    "(?i)/(log|sign)[-_]?(out|off)",
+    "(?i)/session/(end|destroy|close|terminate|kill|expire)",
+    "(?i)/(delete|remove|destroy|purge|deactivate|disable|terminate|revoke|wipe|drop|erase|truncate|cancel|close|suspend|lock|ban|reject|approve|submit|confirm|finali[sz]e|execute|publish|transfer|import|upload)",
+    "(?i)[_.-](delete|remove|destroy|purge|deactivate|disable|terminate|revoke|wipe|drop|erase|truncate|cancel|close|suspend|lock|ban|reject|approve|submit|confirm|finali[sz]e|execute|publish|transfer|import|upload)(?=$|[/?#;&=._-])",
+    "(?i)(?:&|(?:^|[&#])(?:(?![?;](action|op|operation|do|cmd|command|method|_method|mode|task|event|verb|submit|function|fn)=)[^&#])*+[?;])(action|op|operation|do|cmd|command|method|_method|mode|task|event|verb|submit|function|fn)=[^&#]*(delete|remove|destroy|purge|deactivate|disable|terminate|revoke|wipe|drop|erase|truncate|cancel|close|suspend|lock|ban|reject|approve|submit|confirm|finali[sz]e|execute|publish|transfer|import|upload|reset|logout|logoff|signout|signoff|pay|send|update|save|create|insert|edit|put|post|patch|set|add|grant)",
+    "(?i)/(reset|forgot|change|update)[-_]?(password|passwd|pwd)|/reset(?=$|[/?#;._-])|/unsubscribe",
+    "(?i)^(?:(?!/admin/).)*+/admin/.*(delete|remove|destroy|purge|deactivate|reset|disable|cancel|close)",
+    "(?i)/(payment|checkout|pay|transfer|refund|purchase|billing)",
+    "(?i)/(send-email|send-sms|sendmail|notify|email|sms|invite)",
+    "(?i)[?&;](delete|remove|destroy|purge|deactivate|disable|terminate|revoke|wipe|drop|erase|truncate|cancel|close|suspend|lock|ban|reject|approve|submit|confirm|finali[sz]e|execute|publish|transfer|import|upload|logout|logoff|signout|signoff|reset)(?=$|[=&#;])",
+    "(?i);(delete|remove|destroy|purge|deactivate|disable|terminate|revoke|wipe|drop|erase|truncate|cancel|close|suspend|lock|ban|reject|approve|submit|confirm|finali[sz]e|execute|publish|transfer|import|upload)(?=$|[/?#;&=._-])",
+    "(?-i:[a-z0-9](Delete|Remove|Destroy|Purge|Deactivate|Disable|Terminate|Revoke|Wipe|Drop|Erase|Truncate|Cancel|Close|Suspend|Lock|Ban|Reject|Approve|Submit|Confirm|Finali[sz]e|Execute|Publish|Transfer|Import|Upload|Logout|Logoff|Signout|Signoff))(?=$|[/?#;&=._A-Z-])",
+    "(?i)/(password|passwd|pwd)[-_/]?(reset|update|change|set)",
+    "(?i)/(withdraw|archive|unarchive|assign|reassign|unassign)(?=$|[/?#;&=._-])",
+    "(?i)[?&;](action|op|operation|do|cmd|command|method|mode|task)=(del|rm|rem|archive|withdraw|assign)(?=$|[&#;])",
+    "(?i)(?:^|#)(?:(?!/(?:status|state)[/?])[^#])*+/(status|state)[/?][^#]*?(set|change|update|close|closed|to)(?=$|[=&#;/])",
+    "(?i)/set[-_]?(status|state)",
+    "(?i)/(escalate|reopen|merge|sign|unlock|toggle)(?=$|[/?#;&=])",
+    "(?i)[?&;](enabled?|active)=(false|0|off|no)(?=$|[&#;])"
+  ],
+  "report_dir": "/srv/zap-mcp/reports",
+  "zap_report_dir": null,
+  "max_active_scan_minutes": 120,
+  "max_spider_minutes": 30,
+  "max_rule_minutes": 10,
+  "scan_thread_per_host": 2,
+  "scan_delay_ms": 0,
+  "spider_threads": 2,
+  "zap_side_limits": true,
+  "active_scan_rules": "conservative",
+  "scan_policy_name": "zap-mcp-Staging",
+  "confirm_scans": "required",
+  "redact_phone": true,
+  "redact_cards": true,
+  "bind_host": "127.0.0.1",
+  "bind_port": 8765,
+  "behind_tls_proxy": true,
+  "allow_non_loopback_bind": false,
+  "tls_cert_file": null,
+  "tls_key_file": null,
+  "allowed_http_hosts": [
+    "zap-mcp.example.com"
+  ],
+  "oauth": {
+    "issuer": "https://login.microsoftonline.com/00000000-0000-0000-0000-000000000000/v2.0",
+    "jwks_url": "https://login.microsoftonline.com/00000000-0000-0000-0000-000000000000/discovery/v2.0/keys",
+    "tenant_id": "00000000-0000-0000-0000-000000000000",
+    "audience": [
+      "11111111-1111-1111-1111-111111111111",
+      "api://11111111-1111-1111-1111-111111111111"
+    ],
+    "resource_server_url": "https://zap-mcp.example.com/mcp",
+    "required_scopes": [
+      "Scan.Access"
+    ],
+    "scopes_supported": [
+      "api://11111111-1111-1111-1111-111111111111/Scan.Access"
+    ],
+    "scanner_roles": [
+      "ZapMcp.Scanner"
+    ],
+    "viewer_roles": [
+      "ZapMcp.Viewer"
+    ],
+    "algorithms": [
+      "RS256"
+    ],
+    "leeway_seconds": 60,
+    "max_lifetime_minutes": 60,
+    "admin_roles": [
+      "ZapMcp.Admin"
+    ]
+  },
+  "legacy_static_tokens": false,
+  "audit": {
+    "file": "/var/log/zap-mcp/zap-mcp-audit.log",
+    "max_bytes": 10485760,
+    "backup_count": 20,
+    "syslog": {
+      "host": "siem.example.com",
+      "port": 6514,
+      "protocol": "tls",
+      "ca_file": null,
+      "app_name": "zap-mcp",
+      "facility": 13
+    },
+    "https_sink": null,
+    "hmac_key_source": {
+      "type": "env",
+      "name": "ZAP_MCP_AUDIT_KEY"
+    },
+    "head_file": "/var/lib/zap-mcp-anchor/zap-mcp-audit.head.json",
+    "require_forwarding": true
+  },
+  "state_file": "/var/lib/zap-mcp/zap-mcp-state.json",
+  "request_guard": "required",
+  "allowed_methods": [
+    "GET",
+    "HEAD",
+    "OPTIONS"
+  ],
+  "spider_forms": false,
+  "evidence_mode": "summary",
+  "min_zap_version": "2.17.0",
+  "redaction_timeout_seconds": 120,
+  "max_text_report_mb": 20,
+  "auth_failures_per_minute": 20,
+  "requests_per_minute": 600,
+  "tool_calls_per_minute": 60
+}

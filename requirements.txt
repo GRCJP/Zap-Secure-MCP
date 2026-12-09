@@ -1,0 +1,11 @@
+# Runtime dependencies. Floors exclude versions with known advisories:
+#   mcp < 1.23.0       CVE-2025-66416 (no DNS-rebinding protection by default)
+#   mcp < 1.30.0       CVE-2026-59951 and 4 more GHSAs (Sentinel R5-M2)
+#   requests < 2.32.4  CVE-2024-47081 (.netrc credential leak)
+# PyJWT[crypto] validates OAuth access tokens in server (http) mode.
+# For a reproducible, hash-checked install use:
+#   pip install --require-hashes -r requirements.lock
+mcp>=1.30.0,<2
+requests>=2.32.4,<3
+uvicorn>=0.29,<1
+PyJWT[crypto]>=2.10,<3

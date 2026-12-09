@@ -1,0 +1,20 @@
+# Local virtualenvs, caches and scan output (round 6g, Sentinel R6f-L3: never commit or
+# scan tool venvs; CI creates them outside the checkout).
+.venv*/
+venv*/
+.tox/
+node_modules/
+__pycache__/
+*.py[co]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+security-out/
+build/
+dist/
+config.json
+config.local.json
+config.server.json
+.env

@@ -1,0 +1,16 @@
+# Round 6g4 (Sentinel I-6g3-3): what semgrep skips in this repository. A .semgrepignore in
+# the scan root replaces semgrep's built-in skip list, so everything semgrep does NOT scan
+# is listed here, and only here (scripts/security-check.sh passes no --exclude). Every
+# entry is anchored to the repository root with a leading "/": a folder of the same name
+# deeper in the tree (zap_mcp/tests/, deploy/venv-tools/) is still scanned.
+# tests/test_round6g4.py (test_semgrepignore_skips_only_root_folders) checks this with a
+# real semgrep run.
+/tests/
+/security-out/
+/.venv*/
+/venv*/
+/.tox/
+/node_modules/
+/build/
+/dist/
+/.git/

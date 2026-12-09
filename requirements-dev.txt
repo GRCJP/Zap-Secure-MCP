@@ -1,0 +1,3 @@
+# Kept for compatibility. Install the hash-locked set instead (Sentinel L-4):
+#   pip install --require-hashes -r requirements-dev.lock
+-r requirements-dev.in

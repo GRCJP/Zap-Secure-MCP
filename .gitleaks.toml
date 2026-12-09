@@ -1,0 +1,21 @@
+# gitleaks config: default rules plus an allow-list for documented test fixtures.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Unit-test fixtures and documentation placeholders (no real secrets)"
+paths = [
+  '''tests/_idp\.py''',                # mints throwaway RSA keys at test time
+  '''security-out/''',
+  # Round 6g (Sentinel R6f-L3): tool and project virtualenvs are never scanned.
+  # Round 6g2 (I-6g-1): only a venv at the repository root (gitleaks runs as `dir .`), so a
+  # source folder such as src/venv_helpers/ is still scanned.
+  '''^(\./)?\.?venv[^/]*/''',
+  # Round 6g3 (I-6g2-8): .tox/ and node_modules/ are anchored to the root the same way.
+  '''^(\./)?\.tox/''',
+  '''^(\./)?node_modules/''',
+]
+regexes = [
+  '''UNIT-TEST-KEY-123''',             # fake ZAP key used by unit tests
+  '''alice-secret-token''', '''alice-token-123''', '''bob-token-456''',
+]

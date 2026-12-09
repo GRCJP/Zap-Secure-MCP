@@ -1,0 +1,11 @@
+# Build backend for deploy/Dockerfile, which installs zap-mcp with --no-build-isolation
+# (round 6e, publish scan I-P2). Hash-pinned like requirements.lock. setuptools >= 77 is
+# needed (pyproject.toml [build-system]); since 70.1 it builds wheels without "wheel".
+# Round 6f (Sentinel I-6e-7): pip is pinned here too, so the image's build stage runs a
+# known pip (installed first, from this file, over the base image's bundled pip).
+# To update: pip download --no-deps --only-binary=:all: <name>==<v>; sha256sum the file;
+# compare with the sha256 PyPI lists for that file.
+pip==26.3 \
+    --hash=sha256:f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13
+setuptools==84.2.1 \
+    --hash=sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2

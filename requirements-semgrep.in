@@ -1,0 +1,12 @@
+# semgrep only, in its own venv (Sentinel R5-M2): semgrep 1.188.0 pins mcp 1.29.0, which must
+# never reach the test or runtime environment. wcmatch is NOT raised: semgrep 1.188.0 pins
+# wcmatch~=8.3, so the lock has wcmatch 8.5.2; GHSA-53pm-wgxf-c6qf (fixed in wcmatch 11.2) is
+# accepted by ID for this tool venv only (security-check pip-audit-semgrep --ignore-vuln),
+# with the five semgrep-pinned advisories listed there (Sentinel R5b-L2).
+# Build the venv so it can be verified (Sentinel R5b, round 5c):
+#   python3 -m venv .venv-semgrep && .venv-semgrep/bin/pip install \
+#       --require-hashes -r requirements-semgrep.lock
+# Compile with:
+#   uv pip compile --generate-hashes --python-version 3.13 requirements-semgrep.in \
+#       -o requirements-semgrep.lock
+semgrep==1.188.0

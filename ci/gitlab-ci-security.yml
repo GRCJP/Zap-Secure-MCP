@@ -1,0 +1,28 @@
+# Include from .gitlab-ci.yml in the controlled repository.
+# Round 5 (Sentinel L-4) / 5b: image pinned by digest (python:3.13-slim index digest read from
+# Docker Hub on 2026-12-05; mirror it into the agency registry and update deliberately).
+# Dev tools from the hash-locked files, runtime lock installed LAST and verified (R5-M2),
+# semgrep in its own venv, gitleaks archive checksum verified.
+# Round 6g (Sentinel R6f-L3): the semgrep venv and the gitleaks download live in /tmp,
+# outside $CI_PROJECT_DIR, so semgrep and gitleaks never scan third-party site-packages.
+security-check:
+  image: python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+  variables:
+    GITLEAKS_VERSION: "8.30.1"
+    GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+  script:
+    - apt-get update -qq && apt-get install -y -qq curl git >/dev/null
+    - pip install --require-hashes -r requirements-dev.lock
+    - pip install --require-hashes -r requirements.lock
+    - python tools/lock_agree.py --installed
+    - python -m pip check
+    - python -m venv /tmp/venv-semgrep
+    - /tmp/venv-semgrep/bin/pip install --require-hashes -r requirements-semgrep.lock
+    - f="/tmp/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+    - curl -fsSL -o "$f" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/$(basename "$f")"
+    - echo "${GITLEAKS_SHA256}  $f" | sha256sum -c -
+    - tar xzf "$f" -C /usr/local/bin gitleaks
+    - SEMGREP=/tmp/venv-semgrep/bin/semgrep bash scripts/security-check.sh security-out
+  artifacts:
+    when: always
+    paths: [security-out/]

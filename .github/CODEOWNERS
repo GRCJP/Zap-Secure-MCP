@@ -1,0 +1,7 @@
+# Code owners (round 6f, optional item). Every change needs a review from the
+# maintainer. Branch protection on main must require code-owner review for this to apply.
+*                   @GRCJP
+/.github/           @GRCJP
+/SECURITY.md        @GRCJP
+/deploy/            @GRCJP
+/requirements*.lock @GRCJP

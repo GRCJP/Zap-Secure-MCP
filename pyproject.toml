@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zap-mcp"
+version = "0.6.6"
+description = "MCP server exposing a fixed, policy-checked set of OWASP ZAP operations (profiles zap-mcp-local and zap-mcp-server)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+  "mcp>=1.23.0,<2",
+  "requests>=2.32.4,<3",
+  "uvicorn>=0.29,<1",
+  "PyJWT[crypto]>=2.10,<3",
+]
+
+[project.scripts]
+zap-mcp = "zap_mcp.__main__:main"
+zap-mcp-setup = "zap_mcp.setup:cli"
+
+[tool.setuptools]
+packages = ["zap_mcp"]
+
+# Round 6g4: an organisation's protected-names profile, when its package ships one.
+[tool.setuptools.package-data]
+zap_mcp = ["protected_names.json"]
+
+[tool.bandit]
+exclude_dirs = ["tests", "security-out"]

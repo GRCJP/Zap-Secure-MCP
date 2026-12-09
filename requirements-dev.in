@@ -1,0 +1,15 @@
+# Dev/test tooling, pinned (round 5, Sentinel L-4). Round 5b (Sentinel R5-M2): the dev lock is
+# constrained to the runtime lock, so it tests exactly what ships (mcp 1.30.0), and semgrep
+# lives in its own lock/venv (requirements-semgrep.in) because it pins an older mcp.
+# Compile with:
+#   uv pip compile --generate-hashes --python-version 3.13 -c requirements.lock \
+#       requirements-dev.in -o requirements-dev.lock
+-r requirements.txt
+pytest==9.2.0
+hypothesis==6.170.28
+ruff==0.17.6
+mypy==2.4.1
+bandit==1.9.4
+pip-audit==2.10.1
+cyclonedx-bom==9.0.2
+build==1.6.1
